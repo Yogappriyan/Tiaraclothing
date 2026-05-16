@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Represents a clothing item in the store.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "discount_price": { "type": "number" },
+        "category": { "type": "string", "enum": ["Kurti Sets", "Cord sets", "Kurtis", "Premium Kurtis", "3 piece sets"] },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "inventory": { "type": "number" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "name", "price", "category", "images", "sizes", "inventory"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Represents a customer order in the e-commerce system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique order ID (e.g., TC-YYYYMMDD-XXXX)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ISO timestamp of when the order was created" },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "address": { "type": "string" },
+            "upiTxn": { "type": "string" }
+          },
+          "required": ["name", "phone", "address"]
+        },
+        "amount": { "type": "string", "description": "Total order amount as a string" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Confirmed", "Failed"] },
+        "tracking": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "size": { "type": "string" },
+              "qty": { "type": "number" },
+              "price": { "type": "string" },
+              "image": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "createdAt", "customer", "amount", "status", "paymentStatus"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of all products in the store."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of all customer orders."
+    }
+  }
+}
